@@ -32,4 +32,21 @@ jobs:
           docker cp . $C:/tmp/p
           run -i load_ci.sql
           run -i setup/02_create_views.sql
+          run -i setup/04_roles.sql
           for f in analysis/queries/*.sql tests/data-quality/*.sql; do echo "== $f"; run -d AutoMarket -i "$f"; done
+          echo "== PROFILE BEGIN"
+          for f in profiling/scripts/*.sql; do run -d AutoMarket -W -s "|" -h -1 -i "$f"; done
+          echo "== PROFILE END"
+      - name: Unit tests (tSQLt)
+        run: |
+          C=${{ job.services.sql.id }}
+          run() { docker exec -w /tmp/p $C /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'Ci-Only-Passw0rd!' -C -b "$@"; }
+          curl -fsSL -o tsqlt.zip https://tsqlt.org/download/tsqlt/
+          unzip -q tsqlt.zip -d tsqlt || [ $? -eq 1 ]   # 1 = warning about Windows path separators
+          ls tsqlt
+          docker cp tsqlt $C:/tmp/p/tsqlt
+          run -Q "EXEC sp_configure 'clr enabled', 1; RECONFIGURE;"
+          run -d AutoMarket -i tsqlt/PrepareServer.sql
+          run -d AutoMarket -I -i tsqlt/tSQLt.class.sql
+          run -d AutoMarket -I -i tests/unit/test_mart.sql
+          run -d AutoMarket -I -Q "EXEC tSQLt.Run 'test_mart';"

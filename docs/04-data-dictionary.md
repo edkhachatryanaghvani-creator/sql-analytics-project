@@ -68,3 +68,28 @@
 | workshop.workshop | workshop_id | int | no | PK | Workshop key | 1 |
 | workshop.workshop | workshop_name | nvarchar(100) | yes |  | Workshop | Workshop 01 |
 | workshop.workshop | city_id | int | yes | FK ref.city | City key | 1 |
+
+## Calculated columns (dw and mart)
+| View | Column | Type | Business definition |
+|---|---|---|---|
+| dw.vw_Sale | days_in_stock | int | Arrival to sale, days |
+| dw.vw_Sale | gross_profit_eur | decimal | Price minus dealer cost |
+| dw.vw_Sale | sale_year | int | Year of sale |
+| dw.vw_Sale | sale_month | int | Month of sale |
+| dw.vw_PartOrder | wait_days | int | Order to receipt, days |
+| mart.vw_ResaleValue | age_years | int | Full years from sale to advert |
+| mart.vw_ResaleValue | price_kept | decimal | Asked price / new price, average |
+| mart.vw_PartWait | avg_wait_days | decimal | Average part wait |
+| mart.vw_InsuranceRefusal | refusal_rate | decimal | Share of requests refused |
+| mart.vw_InsuranceRefusal | avg_premium_eur | decimal | Average premium when offered |
+| mart.vw_TariffImpact | car_group | text | China-built EV or other |
+| mart.vw_TariffImpact | period | text | Before or after 2024-10-30 |
+| mart.vw_TariffImpact | gross_margin_pct | decimal | Gross profit / revenue |
+| mart.vw_BrandExit | brand_group | text | Left the market, other Chinese, others |
+| mart.vw_Cannibalisation | dealer_group | text | Added a Chinese brand or not |
+| mart.vw_Cannibalisation | non_chinese_cars_per_dealer | decimal | Cars of other brands sold per dealer |
+| mart.vw_CapitalTiedUp | avg_holding_cost_eur | decimal | Average cost of money frozen in stock |
+| mart.vw_CapitalTiedUp | avg_net_profit_eur | decimal | Gross profit minus holding cost |
+| mart.vw_BrandScorecard | price_kept_year2 | decimal | Price kept, cars 1 to 2 years old |
+| mart.vw_BrandScorecard | avg_part_wait_days | decimal | Average part wait |
+| mart.vw_BrandScorecard | decision | text | OK, CAUTION or STOP |

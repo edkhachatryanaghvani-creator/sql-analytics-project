@@ -11,10 +11,10 @@ A SQL Server analytics project on dealers, the used-car market, repair workshops
 3. Run `setup/02_create_views.sql`.
 4. Run the files in `analysis/queries/`. `Q08` gives the final answer. `setup/03_check.sql` runs all checks and answers at once.
 
-Optional: `dotnet build src/database/AnalyticsDB.sqlproj`; unit tests in `tests/unit/` need [tSQLt](https://tsqlt.org).
+Optional: `setup/04_roles.sql` creates the read-only roles. `dotnet build src/database/AnalyticsDB.sqlproj`; unit tests in `tests/unit/` need [tSQLt](https://tsqlt.org) (CI runs them automatically).
 
 ## Layers
-`ref, dealer, market, workshop, insurer` (source tables) -> `dw` (clean views) -> `mart` (answers).
+`ref, dealer, market, workshop, insurer` (source tables) -> `dw` (clean views) -> `mart` (answers); checks in `tests/data-quality/` (`dq` schema). Roles: `dw_reader`, `mart_reader`, `dq_runner`.
 
 ## Documents
 Start with `docs/01-project-charter.md`; findings are in `docs/11-findings-and-insights.md`; charts in `reports/dashboards/`.
