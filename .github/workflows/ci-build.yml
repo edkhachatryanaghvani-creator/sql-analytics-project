@@ -1,0 +1,35 @@
+name: ci-build
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet build src/database/AnalyticsDB.sqlproj
+  load-and-check:
+    runs-on: ubuntu-latest
+    services:
+      sql:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_SA_PASSWORD: "Ci-Only-Passw0rd!"
+        ports: ["1433:1433"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load data, create views, run checks
+        run: |
+          C=${{ job.services.sql.id }}
+          run() { docker exec -w /tmp/p $C /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'Ci-Only-Passw0rd!' -C -b "$@"; }
+          for i in $(seq 30); do docker exec $C /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'Ci-Only-Passw0rd!' -C -Q "SELECT 1" && break; sleep 3; done
+          sed 's#C:\\AutoMarket\\data\\#/tmp/p/data/#' setup/01_create_and_load.sql > load_ci.sql
+          docker cp . $C:/tmp/p
+          run -i load_ci.sql
+          run -i setup/02_create_views.sql
+          for f in analysis/queries/*.sql tests/data-quality/*.sql; do echo "== $f"; run -d AutoMarket -i "$f"; done
