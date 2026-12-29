@@ -1,10 +1,10 @@
-## Business question
-Q..
+## What does this PR do?
+Answers Q..
 
-## What changed
-
-## How it was checked
-- [ ] SQL project builds
-- [ ] Data-quality checks and unit tests pass
-- [ ] Data dictionary / metric definitions updated
-- [ ] No personal data in outputs
+## Checklist
+- [ ] Files follow the naming conventions
+- [ ] Metric used matches docs/06-metric-definitions.md
+- [ ] DQ checks pass (tests/data-quality)
+- [ ] Unit test added or updated
+- [ ] Analysis catalog updated
+- [ ] No PII in outputs
