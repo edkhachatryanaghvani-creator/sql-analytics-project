@@ -17,7 +17,7 @@ Optional: `setup/04_roles.sql` creates the read-only roles. `dotnet build src/da
 `ref, dealer, market, workshop, insurer` (source tables) -> `dw` (clean views) -> `mart` (answers); checks in `tests/data-quality/` (`dq` schema). Roles: `dw_reader`, `mart_reader`, `dq_runner`.
 
 ## Documents
-Start with `docs/01-project-charter.md`; findings are in `docs/11-findings-and-insights.md`; charts in `reports/dashboards/`.
+Start with `docs/01-project-charter.md`; findings are in `docs/11-findings-and-insights.md`; charts in `reports/dashboards/`; slides in `reports/presentation/`.
 A short guide in Russian: `docs/guide-ru.md`.
 
 Regenerate the data (optional): `pip install numpy pandas`, then `python setup/generate_data.py`.
