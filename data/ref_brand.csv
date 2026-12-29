@@ -1,0 +1,13 @@
+brand_id,brand_name,brand_country,owner_country,exit_date,is_chinese_brand
+1,Volkswagen,Germany,Germany,,0
+2,Skoda,Czechia,Germany,,0
+3,Renault,France,France,,0
+4,Peugeot,France,Netherlands,,0
+5,BMW,Germany,Germany,,0
+6,Mercedes-Benz,Germany,Germany,,0
+7,Volvo,Sweden,China,,0
+8,MG,United Kingdom,China,,1
+9,BYD,China,China,,1
+10,Chery,China,China,,1
+11,Leapmotor,China,China,,1
+12,Nova (fictional),China,China,2025-06-30,1
