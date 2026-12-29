@@ -42,7 +42,8 @@ jobs:
           C=${{ job.services.sql.id }}
           run() { docker exec -w /tmp/p $C /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'Ci-Only-Passw0rd!' -C -b "$@"; }
           curl -fsSL -o tsqlt.zip https://tsqlt.org/download/tsqlt/
-          unzip -q tsqlt.zip -d tsqlt
+          unzip -q tsqlt.zip -d tsqlt || [ $? -eq 1 ]   # 1 = warning about Windows path separators
+          ls tsqlt
           docker cp tsqlt $C:/tmp/p/tsqlt
           run -Q "EXEC sp_configure 'clr enabled', 1; RECONFIGURE;"
           run -d AutoMarket -i tsqlt/PrepareServer.sql
